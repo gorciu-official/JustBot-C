@@ -7,7 +7,7 @@
 #define LOGGER_FUNCTION_DEF(name, level, color)                              \
     static void logger_impl_##name(const char* module,                       \
                                    const char* fmt, va_list args) {           \
-        printf("[ " color level "\033[0m ] ");                               \
+        printf(color level "\033[0m: ");                               \
         if (module != NULL)                                                  \
             printf("\033[35m%s\033[0m: ", module);                           \
         vprintf(fmt, args);                                                  \

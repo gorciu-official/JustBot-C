@@ -27,6 +27,9 @@ JustBotCommand* commands[] = {
 };
 
 void bot_init_commands(JustBot* bot, const DiscordReady* event) {
+    uint64_t command_ok_no = 0;
+    uint64_t command_fail_no = 0;
+
     for (size_t i = 0; commands[i] != NULL; i++) {
         JustBotCommand* cmd = commands[i];
 
@@ -37,8 +40,9 @@ void bot_init_commands(JustBot* bot, const DiscordReady* event) {
             !cmd->execute || !cmd->category
         ) {
             logger_mod_error("Commands", "Found an uninitialized, but required field in command %s", cmd->name);
-            logger_mod_error("Commands", "Please ensure all fields were set. This is a code error. Panicking.");
-            panic("Uninitialized value in one of the required fields in command structure.");
+            logger_mod_error("Commands", "Please ensure all fields were set. This is an internal code error.");
+            command_fail_no++;
+            continue;
         }
 
         DiscordCreateGuildApplicationCommand params = {
@@ -53,7 +57,12 @@ void bot_init_commands(JustBot* bot, const DiscordReady* event) {
             &params,
             NULL
         );
+        
+        command_ok_no++;
     }
 
-    logger_mod_success("Commands", "Commands initialized and registered successfully.");
+    logger_mod_success(
+        "Commands", "Commands initialized and registered (%d succeeded, %d failed).", 
+        command_ok_no, command_fail_no
+    );
 }
