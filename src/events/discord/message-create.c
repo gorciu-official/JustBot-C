@@ -1,4 +1,5 @@
 #include <bot/bot.h>
+#include <bot/config.h>
 #include <bot/leveling.h>
 
 #include <lib/includes.h>
@@ -25,6 +26,7 @@ static void on_prefix_command(JustBot* bot, const DiscordMessage* msg) {
             .success = reply_success,
             .text = reply_text
         },
+        .killswitch = bot->config.commands.killswitches.prefix,
         .raw = msg,
         .bot = bot
     });

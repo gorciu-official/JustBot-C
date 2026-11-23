@@ -2,6 +2,7 @@
 
 #include <lib/includes.h>
 #include <lib/some.h>
+#include <lib/likely.h>
 
 #include <events/common/commands.h>
 
@@ -9,18 +10,17 @@ static bool user_has_permissions(JustBotCCHInput* data, JustBotCommand* cmd) {
     if (cmd->permissions.allowed_users == NULL || cmd->permissions.allowed_roles == NULL)
         return true;
 
-    INCLUDES_I(
-        cmd->permissions.allowed_users, user, 
-        in_allowed_users, __builtin_expect(data->user->id == user, 0)
-    )
+    bool in_allowed_users = INCLUDES_I(
+        cmd->permissions.allowed_users, user, unlikely (data->user->id == user)
+    );
 
     if (in_allowed_users) return true;
 
     for (size_t n = 0; cmd->permissions.allowed_roles[n] != 0; n++) {
-        INCLUDES_S(
+        bool contains_allowed_role = INCLUDES_S(
             data->member->roles->array, data->member->roles->size, role, 
-            contains_allowed_role, cmd->permissions.allowed_roles[n] == role  
-        )
+            cmd->permissions.allowed_roles[n] == role  
+        );
         
         if (contains_allowed_role)
             return true;
@@ -44,9 +44,11 @@ void bot_common_command_handler(JustBotCCHInput* data) {
         return;
     }
 
-    INCLUDES(bot->config.commands.killswitches.commands, a, command_killswitched, strcmp(a, cmd->name) == 0)
+    bool command_killswitched = INCLUDES(
+        bot->config.commands.killswitches.commands, a, unlikely (strcmp(a, cmd->name) == 0)
+    );
 
-    if (bot->config.commands.killswitches.slash || command_killswitched) {
+    if (data.killswitch || command_killswitched) {
         data->reply.error(
             JUSTBOT_CCHPD_MK_CMD_API_STUB(data->bot, data->raw), 
             "Killswitch włączono panie!",

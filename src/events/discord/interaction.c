@@ -28,6 +28,7 @@ void bot_on_interaction(DiscordClient* client, const DiscordInteraction* event) 
             .success = ireply_success,
             .text = ireply_text
         },
+        .killswitch = bot->config.commands.killswitches.slash,
         .raw = event,
         .bot = bot
     });

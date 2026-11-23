@@ -30,8 +30,10 @@ int main() {
     logger_log   ("  > Source code: https://github.com/gorciu-official/JustBot-C");
     logger_log   ("     > Rewrite of https://github.com/JustcordProjects/JustBot ");
     logger_log   ("  > Licensed under: EUPL-v1.2.");
-    logger_log   ("  > Discord server: https://discord.gg/Q2e827Puwr");
-    logger_trace ("  > Bot testing Discord server: https://discord.gg/x5gD7cd4eb");
+    logger_log   ("  > Discord servers: ");
+    logger_log   ("     > Community: https://discord.gg/Q2e827Puwr");
+    logger_log   ("     > Bots testing: https://discord.gg/x5gD7cd4eb");
+    logger_trace ("  > Running in debug mode.");
     logger_log   ("---");
 
     atexit(exit_handler);

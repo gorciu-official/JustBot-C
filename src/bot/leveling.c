@@ -2,6 +2,7 @@
 
 #include <lib/includes.h>
 #include <lib/string-utils.h>
+#include <lib/likely.h>
 
 #include <bot/bot.h>
 
@@ -25,8 +26,8 @@ int compute_msg_xp(const DiscordMessage* msg, JustBot* bot) {
     float xp = bot->config.features.leveling.lvl_per_message;
 
     // excluded channels
-    INCLUDES_I(bot->config.features.leveling.excluded_channels, a, in_excluded_channels, a == msg->channel_id)
-    if (__builtin_expect(in_excluded_channels, 0)) {
+    bool in_excluded_channels = INCLUDES_I(bot->config.features.leveling.excluded_channels, a, a == msg->channel_id);
+    if unlikely (in_excluded_channels) {
         return 0;
     }
 

@@ -18,6 +18,8 @@ typedef struct {
         void (*embed)(struct JustBotCommandAPI* api, DiscordEmbed* embed);
         void (*text)(struct JustBotCommandAPI* api, char* text);
     } reply;
+
+    bool killswitch;
 } JustBotCCHInput;
 
 #define JUSTBOT_CCHPD_MK_CMD_API_STUB(botd, rawd) \

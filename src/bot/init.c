@@ -18,7 +18,7 @@
         )
 
 #define JUSTBOT_CONCORD_CONFIG(cc, token) \
-    logger_mod_log("Concord", "Making bot configuration"); \
+    logger_mod_trace("Concord", "Making bot configuration"); \
     asprintf(&cc, "{" \
         "\"log\": {" \
             "\"level\":" "\"error\"" \
@@ -45,6 +45,8 @@ void bot_concord_config_save(char* concord_cfg, char* filename, size_t filename_
     fputs(concord_cfg, cfgf);
 
     fclose(cfgf);
+
+    logger_mod_trace("Concord", "Wrote temporary config into %s", template);
 }
 
 void bot_init(JustBot* bot, JustBotSecrets* secrets) {    
