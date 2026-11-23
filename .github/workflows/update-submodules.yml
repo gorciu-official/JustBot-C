@@ -2,7 +2,7 @@ name: Update Git Submodules
 
 on:
   schedule:
-    - cron: "0 0 */5 * *" 
+    - cron: "0 0 30 * *" 
   workflow_dispatch: 
 
 permissions:
