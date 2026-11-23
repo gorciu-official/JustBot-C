@@ -48,7 +48,7 @@ void bot_common_command_handler(JustBotCCHInput* data) {
         bot->config.commands.killswitches.commands, a, unlikely (strcmp(a, cmd->name) == 0)
     );
 
-    if (data.killswitch || command_killswitched) {
+    if (data->killswitch || command_killswitched) {
         data->reply.error(
             JUSTBOT_CCHPD_MK_CMD_API_STUB(data->bot, data->raw), 
             "Killswitch włączono panie!",

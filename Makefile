@@ -52,4 +52,8 @@ run: all
 	@echo -e "\033[1;36m[ RUN ]\033[0m $(TARGET_DIR)/justbot\n"
 	@dotenv -f .env run $(TARGET_DIR)/justbot
 
+hooks:
+	@chmod +x ./scripts/git/*
+	@git config core.hooksPath 'scripts/git'
+
 -include $(C_OBJECTS:.o=.d)
